@@ -1,6 +1,6 @@
 # Hi, I'm LunariaFlora
 
-![LunariaFlora · A seaside train beneath cherry blossoms, fireworks and shooting stars](https://raw.githubusercontent.com/LunariaFlora/LunariaFlora/main/assets/hanami/blue.svg)
+![LunariaFlora · A seaside train beneath cherry blossoms, fireworks and shooting stars](https://raw.githubusercontent.com/LunariaFlora/LunariaFlora/main/assets/hanami/violet.svg)
 
 I build AI agents, small Windows apps and camera systems for robots. I like working on the details you can see when you use them, from how a desktop pet moves when you drag it to how a robot finds its place on a printed map.
 
