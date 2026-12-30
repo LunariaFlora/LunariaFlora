@@ -1,0 +1,43 @@
+name: Public work and contribution snake
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 1,13 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Refresh recent public commits
+        run: python3 .github/recent.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Animate the public contribution calendar
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: LunariaFlora
+          outputs: |
+            assets/snake.svg?color_snake=#8363d3&color_dots=#dde0ef,#a4e4dd,#65bcb5,#677bc1,#6751a9
+            assets/snake-dark.svg?color_snake=#ffcc94&color_dots=#21283f,#4e5184,#8986df,#ad9dff,#75e2ce
+      - name: Publish changed files
+        run: |
+          test -s assets/snake.svg && test -s assets/snake-dark.svg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md assets/snake.svg assets/snake-dark.svg
+          git diff --cached --check
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh recent public work and contribution calendar"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
