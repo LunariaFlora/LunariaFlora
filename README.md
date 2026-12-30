@@ -27,6 +27,11 @@ I build AI agents, small Windows apps and camera systems for robots. I like work
 
 <!-- recent:end -->
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg">
+  <img width="100%" alt="A snake chasing the contributions on my GitHub calendar" src="assets/snake.svg">
+</picture>
+
 ## AI activity
 
 I write a spec, split it into tasks and let an agent build a first pass. Then I try it myself. Whatever breaks becomes the next test case.
