@@ -5,7 +5,8 @@ import re
 from zoneinfo import ZoneInfo
 
 PACIFIC = ZoneInfo("America/Los_Angeles")
-BANNER = re.compile(r"(?m)^(!\[[^\n]*\]\(assets/hanami/)(?:blue|violet)(\.svg\))$")
+ASSETS = "https://raw.githubusercontent.com/LunariaFlora/LunariaFlora/main/assets/hanami/"
+BANNER = re.compile(r"(?m)^(!\[[^\n]*\]\(" + re.escape(ASSETS) + r")(?:blue|violet)(\.svg\))$")
 
 
 def theme(instant):
