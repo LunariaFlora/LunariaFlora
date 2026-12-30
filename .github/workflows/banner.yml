@@ -1,0 +1,36 @@
+name: Pacific day and night banner
+on:
+  workflow_dispatch:
+  schedule:
+    # Retry after the top-of-hour rush. Only commit on an actual change.
+    - cron: '0,17 7,22 * * *'
+      timezone: 'America/Los_Angeles'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  select-banner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Select the current banner
+        run: |
+          test -s assets/hanami/blue.svg
+          test -s assets/hanami/violet.svg
+          python3 .github/banner.py
+          git add -- README.md
+          git diff --cached --check
+          git diff --cached
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Switch seaside banner for Pacific local time"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
