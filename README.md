@@ -20,7 +20,7 @@ I build AI agents, small Windows apps and camera systems for robots. I like work
 
 | Beijing date | Project | Latest commit |
 |---|---|---|
-| 2026-12-30 | [nuonota-pet](https://github.com/LunariaFlora/nuonota-pet) | [Show the render upgrade, three gestures and a matched motion replay in the README](https://github.com/LunariaFlora/nuonota-pet/commit/22ba428ea51c2fe7df30dee45ecb2f87be8d4b79) |
+| 2026-12-30 | [nuonota-pet](https://github.com/LunariaFlora/nuonota-pet) | [Give Nuonota nine automatic gestures, a stable hover and a new motion gallery i…](https://github.com/LunariaFlora/nuonota-pet/commit/e80f045437b7bf65bedfca8f716efd71263bdb61) |
 | 2026-12-30 | [edge-time](https://github.com/LunariaFlora/edge-time) | [Use translucent live frost on clock and panels after WPF finishes window placement](https://github.com/LunariaFlora/edge-time/commit/fb80473e49b98ce6d44c9c7c23fa5ce8461e1f0e) |
 | 2026-12-12 | [lunaria-site](https://github.com/LunariaFlora/lunaria-site) | [feat: Nuonota web desk pet page, first real work card, clearer index](https://github.com/LunariaFlora/lunaria-site/commit/07ee460763c2447cb29ef4f847cbf7c0de02e63d) |
 | 2026-12-09 | [bupt-siae-planner](https://github.com/LunariaFlora/bupt-siae-planner) | [Improve mobile course selection modal with collapsible checks and per-module st…](https://github.com/LunariaFlora/bupt-siae-planner/commit/a78d4edf49357a827c967df2030a5792cd76b030) |
